@@ -1,8 +1,8 @@
 import java.awt.BorderLayout;
+
 import java.awt.Font;
 import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -27,7 +27,15 @@ public class ViewCalculator extends JFrame {
 
 class CalculatorPanel extends JPanel{
 	
+	private JTextField resultField;
+	
+	private JPanel numbersPanel;
+	
+	private boolean comienzo; 
+	
 	public CalculatorPanel() {
+		
+		comienzo = true;
 		
 		setLayout(new BorderLayout());
 		
@@ -37,25 +45,29 @@ class CalculatorPanel extends JPanel{
 		
 		numbersPanel.setLayout(new GridLayout(4,4));
 		
-		putButton("7");
-		putButton("8");
-		putButton("9");
-		putButton("x");
+		AddNumber addNumberToScreen = new AddNumber();
 		
-		putButton("4");
-		putButton("5");
-		putButton("6");
-		putButton("-");
+		AddOperation operationAction = new AddOperation();
+		
+		putButton("7", addNumberToScreen);
+		putButton("8", addNumberToScreen);
+		putButton("9", addNumberToScreen);
+		putButton("x", operationAction);
+		
+		putButton("4", addNumberToScreen);
+		putButton("5", addNumberToScreen);
+		putButton("6", addNumberToScreen);
+		putButton("-", operationAction);
 
-		putButton("1");
-		putButton("2");
-		putButton("3");
-		putButton("+");
+		putButton("1", addNumberToScreen);
+		putButton("2", addNumberToScreen);
+		putButton("3", addNumberToScreen);
+		putButton("+", operationAction);
 
-		putButton("0");
-		putButton(",");
-		putButton("=");
-		putButton("");
+		putButton("0", addNumberToScreen);
+		putButton(",", addNumberToScreen);
+		putButton("=", addNumberToScreen);
+		putButton("", operationAction);
 
 		
 		add(numbersPanel, BorderLayout.CENTER);
@@ -65,6 +77,7 @@ class CalculatorPanel extends JPanel{
 	
 	
 	private void generateScreen() {
+		
 		
 		resultField = new JTextField("0");
 				
@@ -79,16 +92,41 @@ class CalculatorPanel extends JPanel{
 		this.add(resultField, BorderLayout.NORTH);
 	}
 	
-	private void putButton(String textoBoton){
+	private void putButton(String textoBoton, ActionListener action){
 		
 		JButton boton = new JButton(textoBoton);
+		
+		boton.addActionListener(action);
 		
 		numbersPanel.add(boton);
 		
 		
 	}
 	
-	private JTextField resultField;
-	private JPanel numbersPanel;
 	
+	private class AddNumber implements ActionListener{
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+
+			String entrada = e.getActionCommand();
+		
+			if(comienzo) {
+				resultField.setText(entrada);
+				comienzo=false;
+			} else {
+				resultField.setText(resultField.getText()+entrada);
+			}
+			
+		}
+	}
+	
+	private class AddOperation implements ActionListener{
+
+		@Override
+		public void actionPerformed(ActionEvent e) {
+			// TODO Auto-generated method stub
+			
+		}}
 }
+
